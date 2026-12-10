@@ -1,0 +1,1224 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trek Hafalan Kotoba N4 — Target Harian 15 Kata</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "media",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+            jp: ["Noto Sans JP", "Hiragino Sans", "Yu Gothic", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      header,
+      footer,
+      #toast-banner,
+      #view-tracker,
+      #view-flashcard,
+      #view-all,
+      main > section:first-child {
+        display: none !important;
+      }
+      #pdf-print-sheet {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-jp font-bold text-lg shadow-sm">
+          語
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">
+            Trek Hafalan Kotoba N4
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Format Mingguan (Minggu 1 = 100 Kata) • Target 15 Kata / Hari
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl" aria-label="Navigasi utama">
+        <button
+          id="tab-tracker"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm transition"
+        >
+          Trek Harian
+        </button>
+        <button
+          id="tab-flashcard"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition"
+        >
+          Flashcard
+        </button>
+        <button
+          id="tab-all"
+          type="button"
+          class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition"
+        >
+          Kamus N4
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm">
+    <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5">
+      <span class="text-emerald-400 dark:text-emerald-600 font-bold">✓</span>
+      <span id="toast-message">Tersimpan</span>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+            Progres Hafalan Terdaftar
+          </span>
+          <h2 id="overall-progress-label" class="text-lg sm:text-xl font-bold mt-0.5">
+            0 / 100 Kotoba Hafal (0%)
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+          <span id="week-badge" class="px-3 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+            Minggu ke-1 (100 Kata)
+          </span>
+          <span id="completed-days-badge" class="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            0 Hari Tuntas
+          </span>
+        </div>
+      </div>
+      <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div
+          id="overall-progress-bar"
+          class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-300"
+          style="width: 0%"
+        ></div>
+      </div>
+    </section>
+
+    <section id="view-tracker" class="space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Pilih Minggu
+          </span>
+          <span id="week-summary-text" class="text-xs text-slate-500 dark:text-slate-400">
+            Minggu ke-1: 100 kotoba (7 paket harian)
+          </span>
+        </div>
+        <div id="week-selector" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 id="current-day-title" class="text-base sm:text-lg font-bold">
+              Minggu ke-1 • Hari ke-1
+            </h3>
+            <p id="current-day-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Target 15 kotoba • Centang kata yang sudah kamu hafal
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="day-score-badge" class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800">
+              0 / 15 Hafal
+            </span>
+          </div>
+        </div>
+
+        <div id="day-pills" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div
+            id="day-progress-bar"
+            class="h-full bg-emerald-500 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="mark-all-day-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs"
+            >
+              ✓ Tandai Semua Hafal
+            </button>
+            <button
+              id="reset-day-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              ↺ Reset Hari Ini
+            </button>
+            <button
+              id="export-day-pdf-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-rose-200 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/50 transition"
+            >
+              📄 Ekspor PDF Hari Ini
+            </button>
+          </div>
+          <button
+            id="jump-today-btn"
+            type="button"
+            class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline px-2 py-1"
+          >
+            Ke Hari Aktif
+          </button>
+        </div>
+      </div>
+
+      <div id="daily-kotoba-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <section id="view-flashcard" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-week-select" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Minggu:
+          </label>
+          <select
+            id="fc-week-select"
+            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500"
+          ></select>
+
+          <label for="fc-day-select" class="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-1">
+            Paket Hari:
+          </label>
+          <select
+            id="fc-day-select"
+            class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-500"
+          ></select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="fc-shuffle-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            ⇄ Acak Urutan
+          </button>
+          <span id="fc-counter" class="text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 px-2">
+            1 / 15
+          </span>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto">
+        <div
+          id="flashcard-box"
+          role="button"
+          tabindex="0"
+          aria-label="Balik kartu flashcard"
+          class="bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-600 rounded-3xl p-7 sm:p-10 min-h-[290px] flex flex-col items-center justify-center text-center cursor-pointer transition shadow-sm select-none"
+        >
+          <div id="fc-front" class="space-y-3 w-full">
+            <span id="fc-pos-front" class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              Kata Benda
+            </span>
+            <div id="fc-kanji" class="font-jp text-4xl sm:text-6xl font-bold tracking-wide py-2">
+              生活
+            </div>
+            <p class="text-xs text-slate-400 dark:text-slate-500 pt-2">
+              Ketuk kartu untuk melihat bacaan &amp; arti
+            </p>
+          </div>
+
+          <div id="fc-back" class="hidden space-y-3 w-full">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span id="fc-kana" class="font-jp text-lg sm:text-xl font-semibold text-rose-600 dark:text-rose-400">
+                せいかつ
+              </span>
+              <span class="text-slate-300 dark:text-slate-600">•</span>
+              <span id="fc-romaji" class="text-sm sm:text-base font-medium text-slate-500 dark:text-slate-400">
+                seikatsu
+              </span>
+            </div>
+            <div id="fc-meaning" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white pt-1">
+              kehidupan; hidup sehari-hari
+            </div>
+            <p class="text-xs text-slate-400 dark:text-slate-500 pt-3">
+              Ketuk kartu lagi untuk kembali ke depan
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mt-4">
+          <button
+            id="fc-prev-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            id="fc-toggle-master-btn"
+            type="button"
+            class="flex-1 px-4 py-2.5 rounded-2xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs"
+          >
+            ✓ Tandai Hafal
+          </button>
+
+          <button
+            id="fc-next-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          >
+            Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-all" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl">
+        <div class="flex-1">
+          <label for="search-kotoba-input" class="sr-only">Cari kotoba</label>
+          <input
+            id="search-kotoba-input"
+            type="text"
+            placeholder="Cari kanji, kana, romaji, atau arti bahasa Indonesia..."
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            id="filter-week-select"
+            aria-label="Filter minggu"
+            class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-500"
+          >
+            <option value="all">Semua Minggu</option>
+          </select>
+          <select
+            id="filter-status-select"
+            aria-label="Filter status hafalan"
+            class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-500"
+          >
+            <option value="all">Semua Status</option>
+            <option value="mastered">Sudah Hafal</option>
+            <option value="unmastered">Belum Hafal</option>
+          </select>
+          <button
+            id="export-filtered-pdf-btn"
+            type="button"
+            class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition shadow-xs"
+          >
+            📄 Ekspor PDF
+          </button>
+        </div>
+      </div>
+
+      <div id="all-kotoba-count" class="text-xs font-medium text-slate-500 dark:text-slate-400 px-1"></div>
+      <div id="all-kotoba-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+      <div id="pagination-bar" class="flex items-center justify-between pt-2">
+        <button
+          id="prev-page-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition"
+        >
+          ← Halaman Sebelumnya
+        </button>
+        <span id="page-indicator" class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+          Halaman 1 / 1
+        </span>
+        <button
+          id="next-page-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition"
+        >
+          Halaman Berikutnya →
+        </button>
+      </div>
+    </section>
+
+    <div id="pdf-print-sheet" class="hidden bg-white text-slate-900">
+      <div class="pb-4 mb-4 border-b-2 border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <h2 id="pdf-title" class="text-2xl font-bold text-slate-900">Daftar Kotoba JLPT N4</h2>
+          <p id="pdf-subtitle" class="text-xs text-slate-600 mt-1">Ringkasan daftar kotoba</p>
+        </div>
+        <div id="pdf-meta" class="text-right text-xs text-slate-500"></div>
+      </div>
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="border-b border-slate-400 text-xs uppercase tracking-wider text-slate-600">
+            <th class="py-2 pr-2 w-10">No</th>
+            <th class="py-2 px-2">Kanji</th>
+            <th class="py-2 px-2">Kana</th>
+            <th class="py-2 px-2">Romaji</th>
+            <th class="py-2 px-2">Kelas</th>
+            <th class="py-2 px-2">Arti</th>
+            <th class="py-2 pl-2 text-center w-20">Status</th>
+          </tr>
+        </thead>
+        <tbody id="pdf-table-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    Progres otomatis tersimpan di browser • Minggu ke-1: 100 Kotoba N4 (target 15 kata/hari)
+  </footer>
+
+  <script>
+    const RAW_KOTOBA_WEEK_1 = [
+      ["n4-001", "生活", "せいかつ", "seikatsu", "Kata Benda", "kehidupan; hidup sehari-hari"],
+      ["n4-002", "用意", "ようい", "youi", "KB / Suru", "persiapan; menyiapkan"],
+      ["n4-003", "用事", "ようじ", "youji", "Kata Benda", "urusan; keperluan"],
+      ["n4-004", "予定", "よてい", "yotei", "Kata Benda", "rencana; jadwal"],
+      ["n4-005", "連絡", "れんらく", "renraku", "KB / Suru", "kontak; menghubungi"],
+      ["n4-006", "相談", "そうだん", "soudan", "KB / Suru", "diskusi; berkonsultasi"],
+      ["n4-007", "説明", "せつめい", "setsumei", "KB / Suru", "penjelasan; menjelaskan"],
+      ["n4-008", "約束", "やくそく", "yakusoku", "KB / Suru", "janji; berjanji"],
+      ["n4-009", "注文", "ちゅうもん", "chuumon", "KB / Suru", "pesanan; memesan"],
+      ["n4-010", "案内", "あんない", "annai", "KB / Suru", "panduan; memandu"],
+      ["n4-011", "届ける", "とどける", "todokeru", "Kata Kerja", "mengantarkan; menyampaikan"],
+      ["n4-012", "届く", "とどく", "todoku", "Kata Kerja", "sampai; tiba; tersampaikan"],
+      ["n4-013", "調べる", "しらべる", "shiraberu", "Kata Kerja", "memeriksa; mencari tahu"],
+      ["n4-014", "伝える", "つたえる", "tsutaeru", "Kata Kerja", "menyampaikan pesan"],
+      ["n4-015", "変わる", "かわる", "kawaru", "Kata Kerja", "berubah (otomatis)"],
+      ["n4-016", "変える", "かえる", "kaeru", "Kata Kerja", "mengubah; mengganti"],
+      ["n4-017", "決める", "きめる", "kimeru", "Kata Kerja", "memutuskan; menentukan"],
+      ["n4-018", "決まる", "きまる", "kimaru", "Kata Kerja", "terputuskan; ditetapkan"],
+      ["n4-019", "始める", "はじめる", "hajimeru", "Kata Kerja", "memulai sesuatu"],
+      ["n4-020", "始まる", "はじまる", "hajimaru", "Kata Kerja", "dimulai; berlangsung"],
+      ["n4-021", "続ける", "つづける", "tsuzukeru", "Kata Kerja", "melanjutkan; meneruskan"],
+      ["n4-022", "続く", "つづく", "tsuzuku", "Kata Kerja", "berlanjut; bersambung"],
+      ["n4-023", "終わる", "おわる", "owaru", "Kata Kerja", "selesai; berakhir"],
+      ["n4-024", "直す", "なおす", "naosu", "Kata Kerja", "memperbaiki; membetulkan"],
+      ["n4-025", "治る", "なおる", "naoru", "Kata Kerja", "sembuh (luka/penyakit)"],
+      ["n4-026", "壊れる", "こわれる", "kowareru", "Kata Kerja", "rusak; pecah (otomatis)"],
+      ["n4-027", "壊す", "こわす", "kowasu", "Kata Kerja", "merusak; memecahkan"],
+      ["n4-028", "汚れる", "よごれる", "yogoreru", "Kata Kerja", "menjadi kotor"],
+      ["n4-029", "汚す", "よごす", "yogosu", "Kata Kerja", "mengotori"],
+      ["n4-030", "片付ける", "かたづける", "katadzukeru", "Kata Kerja", "merapikan; membereskan"],
+      ["n4-031", "集める", "あつめる", "atsumeru", "Kata Kerja", "mengumpulkan"],
+      ["n4-032", "集まる", "あつまる", "atsumaru", "Kata Kerja", "berkumpul"],
+      ["n4-033", "選ぶ", "えらぶ", "erabu", "Kata Kerja", "memilih"],
+      ["n4-034", "比べる", "くらべる", "kuraberu", "Kata Kerja", "membandingkan"],
+      ["n4-035", "慣れる", "なれる", "nareru", "Kata Kerja", "menjadi terbiasa"],
+      ["n4-036", "困る", "こまる", "komaru", "Kata Kerja", "kesulitan; bingung; repot"],
+      ["n4-037", "心配", "しんぱい", "shinpai", "KB / Suru", "khawatir; cemas"],
+      ["n4-038", "安心", "あんしん", "anshin", "KB / Suru", "lega; merasa aman"],
+      ["n4-039", "残念", "ざんねん", "zannen", "Sifat-Na", "sayang sekali; mengecewakan"],
+      ["n4-040", "嬉しい", "うれしい", "ureshii", "Sifat-I", "senang; gembira"],
+      ["n4-041", "悲しい", "かなしい", "kanashii", "Sifat-I", "sedih; pilu"],
+      ["n4-042", "寂しい", "さびしい", "sabishii", "Sifat-I", "kesepian; sunyi"],
+      ["n4-043", "怖い", "こわい", "kowai", "Sifat-I", "takut; menyeramkan"],
+      ["n4-044", "恥ずかしい", "はずかしい", "hazukashii", "Sifat-I", "malu; segan"],
+      ["n4-045", "厳しい", "きびしい", "kibishii", "Sifat-I", "ketat; tegas; keras"],
+      ["n4-046", "優しい", "やさしい", "yasashii", "Sifat-I", "ramah; baik hati; lembut"],
+      ["n4-047", "正しい", "ただしい", "tadashii", "Sifat-I", "benar; tepat"],
+      ["n4-048", "詳しい", "くわしい", "kuwashii", "Sifat-I", "detail; paham mendalam"],
+      ["n4-049", "深い", "ふかい", "fukai", "Sifat-I", "dalam (sumur/makna)"],
+      ["n4-050", "浅い", "あさい", "asai", "Sifat-I", "dangkal"],
+      ["n4-051", "広い", "ひろい", "hiroi", "Sifat-I", "luas; lebar"],
+      ["n4-052", "狭い", "せまい", "semai", "Sifat-I", "sempit"],
+      ["n4-053", "重い", "おもい", "omoi", "Sifat-I", "berat"],
+      ["n4-054", "軽い", "かるい", "karui", "Sifat-I", "ringan"],
+      ["n4-055", "厚い", "あつい", "atsui", "Sifat-I", "tebal (benda)"],
+      ["n4-056", "薄い", "うすい", "usui", "Sifat-I", "tipis; encer"],
+      ["n4-057", "強い", "つよい", "tsuyoi", "Sifat-I", "kuat"],
+      ["n4-058", "弱い", "よわい", "yowai", "Sifat-I", "lemah"],
+      ["n4-059", "危ない", "あぶない", "abunai", "Sifat-I", "berbahaya"],
+      ["n4-060", "安全", "あんぜん", "anzen", "Sifat-Na", "aman; keselamatan"],
+      ["n4-061", "大切", "たいせつ", "taisetsu", "Sifat-Na", "penting; berharga"],
+      ["n4-062", "必要", "ひつよう", "hitsuyou", "Sifat-Na", "perlu; dibutuhkan"],
+      ["n4-063", "便利", "べんり", "benri", "Sifat-Na", "praktis; memudahkan"],
+      ["n4-064", "不便", "ふべん", "fuben", "Sifat-Na", "tidak praktis; merepotkan"],
+      ["n4-065", "自由", "じゆう", "jiyuu", "KB / Sifat-Na", "bebas; kebebasan"],
+      ["n4-066", "丁寧", "ていねい", "teinei", "Sifat-Na", "sopan; teliti"],
+      ["n4-067", "親切", "しんせつ", "shinsetsu", "Sifat-Na", "ramah; suka menolong"],
+      ["n4-068", "熱心", "ねっしん", "nesshin", "Sifat-Na", "antusias; bersungguh-sungguh"],
+      ["n4-069", "無理", "むり", "muri", "KB / Sifat-Na", "mustahil; memaksakan diri"],
+      ["n4-070", "簡単", "かんたん", "kantan", "Sifat-Na", "mudah; sederhana"],
+      ["n4-071", "複雑", "ふくざつ", "fukuzatsu", "Sifat-Na", "rumit; kompleks"],
+      ["n4-072", "特別", "とくべつ", "tokubetsu", "Sifat-Na", "khusus; istimewa"],
+      ["n4-073", "普通", "ふつう", "futsuu", "KB / Sifat-Na", "biasa; umum; normal"],
+      ["n4-074", "最近", "さいきん", "saikin", "Kata Benda", "akhir-akhir ini; belakangan"],
+      ["n4-075", "将来", "しょうらい", "shourai", "Kata Benda", "masa depan"],
+      ["n4-076", "以前", "いぜん", "izen", "Kata Benda", "sebelumnya; waktu lalu"],
+      ["n4-077", "最初", "さいしょ", "saisho", "Kata Benda", "awal; pertama kali"],
+      ["n4-078", "最後", "さいご", "saigo", "Kata Benda", "terakhir; akhir"],
+      ["n4-079", "途中", "とちゅう", "tochuu", "Kata Benda", "di tengah jalan; saat proses"],
+      ["n4-080", "間", "あいだ", "aida", "Kata Benda", "di antara; selama"],
+      ["n4-081", "側", "そば", "soba", "Kata Benda", "samping; dekat"],
+      ["n4-082", "向こう", "むこう", "mukou", "Kata Benda", "seberang; sisi sana"],
+      ["n4-083", "以内", "いない", "inai", "Kata Benda", "dalam batas; tidak lebih dari"],
+      ["n4-084", "以上", "いじょう", "ijou", "Kata Benda", "lebih dari; di atas; selesai"],
+      ["n4-085", "以下", "いか", "ika", "Kata Benda", "kurang dari; di bawah"],
+      ["n4-086", "理由", "りゆう", "riyuu", "Kata Benda", "alasan"],
+      ["n4-087", "原因", "げんいん", "gen'in", "Kata Benda", "penyebab"],
+      ["n4-088", "結果", "けっか", "kekka", "Kata Benda", "hasil; akibat"],
+      ["n4-089", "経験", "けいけん", "keiken", "KB / Suru", "pengalaman; mengalami"],
+      ["n4-090", "練習", "れんしゅう", "renshuu", "KB / Suru", "latihan; berlatih"],
+      ["n4-091", "復習", "ふくしゅう", "fukushuu", "KB / Suru", "mengulang pelajaran; review"],
+      ["n4-092", "予習", "よしゅう", "yoshuu", "KB / Suru", "mempersiapkan pelajaran"],
+      ["n4-093", "習慣", "しゅうかん", "shuukan", "Kata Benda", "kebiasaan"],
+      ["n4-094", "意味", "いみ", "imi", "Kata Benda", "arti; makna"],
+      ["n4-095", "発音", "はつおん", "hatsuon", "KB / Suru", "pelafalan; melafalkan"],
+      ["n4-096", "文法", "ぶんぽう", "bunpou", "Kata Benda", "tata bahasa"],
+      ["n4-097", "単語", "たんご", "tango", "Kata Benda", "kosakata; kata"],
+      ["n4-098", "例文", "れいぶん", "reibun", "Kata Benda", "kalimat contoh"],
+      ["n4-099", "辞書", "じしょ", "jisho", "Kata Benda", "kamus"],
+      ["n4-100", "努力", "どりょく", "doryoku", "KB / Suru", "usaha keras; berupaya"],
+    ];
+
+    const DAILY_TARGET = 15;
+    const ALL_VIEW_PAGE_SIZE = 24;
+    const STORAGE_KEY = "n4_kotoba_weekly_tracker_v1";
+
+    function buildKotobaBank(rawList, startWeekNumber = 1) {
+      return rawList.map(([id, kanji, kana, romaji, pos, meaning], idx) => {
+        const weekOffset = Math.floor(idx / 100);
+        const week = startWeekNumber + weekOffset;
+        const idxInWeek = idx % 100;
+        const dayInWeek = Math.floor(idxInWeek / DAILY_TARGET) + 1;
+        const day = Math.floor(idx / DAILY_TARGET) + 1;
+        return {
+          id,
+          kanji,
+          kana,
+          romaji,
+          pos,
+          meaning,
+          week,
+          dayInWeek,
+          day,
+          _search: `${kanji} ${kana} ${romaji} ${pos} ${meaning}`.toLowerCase(),
+        };
+      });
+    }
+
+    const KOTOBA_BANK = buildKotobaBank(RAW_KOTOBA_WEEK_1, 1);
+
+    function getWeeksMetadata() {
+      const weekMap = new Map();
+      for (const word of KOTOBA_BANK) {
+        if (!weekMap.has(word.week)) {
+          weekMap.set(word.week, { week: word.week, words: [], days: new Set() });
+        }
+        const entry = weekMap.get(word.week);
+        entry.words.push(word);
+        entry.days.add(word.dayInWeek);
+      }
+      return Array.from(weekMap.values()).map((w) => ({
+        week: w.week,
+        totalWords: w.words.length,
+        dayCount: w.days.size,
+      }));
+    }
+
+    const state = {
+      activeTab: "tracker",
+      selectedWeek: 1,
+      selectedDayInWeek: 1,
+      masteredSet: new Set(),
+      fcWeek: 1,
+      fcDayInWeek: 1,
+      fcIndex: 0,
+      fcFlipped: false,
+      fcOrder: [],
+      searchQuery: "",
+      weekFilter: "all",
+      statusFilter: "all",
+      allPage: 1,
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.masteredIds)) {
+          state.masteredSet = new Set(parsed.masteredIds);
+        }
+        if (typeof parsed.selectedWeek === "number") state.selectedWeek = parsed.selectedWeek;
+        if (typeof parsed.selectedDayInWeek === "number") state.selectedDayInWeek = parsed.selectedDayInWeek;
+      } catch (err) {
+        console.warn("Gagal memuat progres:", err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            masteredIds: Array.from(state.masteredSet),
+            selectedWeek: state.selectedWeek,
+            selectedDayInWeek: state.selectedDayInWeek,
+          })
+        );
+      } catch (err) {
+        console.warn("Gagal menyimpan progres:", err);
+      }
+    }
+
+    function getDayWords(week, dayInWeek) {
+      return KOTOBA_BANK.filter((w) => w.week === week && w.dayInWeek === dayInWeek);
+    }
+
+    function isDayCompleted(week, dayInWeek) {
+      const words = getDayWords(week, dayInWeek);
+      return words.length > 0 && words.every((w) => state.masteredSet.has(w.id));
+    }
+
+    function findFirstIncompleteDay() {
+      for (const w of KOTOBA_BANK) {
+        if (!state.masteredSet.has(w.id)) {
+          return { week: w.week, dayInWeek: w.dayInWeek };
+        }
+      }
+      const last = KOTOBA_BANK[KOTOBA_BANK.length - 1];
+      return { week: last.week, dayInWeek: last.dayInWeek };
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById("toast-banner");
+      const text = document.getElementById("toast-message");
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 2800);
+    }
+
+    function exportKotobaToPdf(items, titleText, subtitleText) {
+      try {
+        if (!Array.isArray(items) || items.length === 0) {
+          showToast("Tidak ada kotoba untuk diekspor ke PDF.");
+          return;
+        }
+        const sheet = document.getElementById("pdf-print-sheet");
+        const tbody = document.getElementById("pdf-table-body");
+        if (!sheet || !tbody) return;
+
+        document.getElementById("pdf-title").textContent = titleText;
+        document.getElementById("pdf-subtitle").textContent = subtitleText;
+        document.getElementById("pdf-meta").textContent = `Total: ${items.length} kotoba`;
+
+        const fragment = document.createDocumentFragment();
+        items.forEach((item, idx) => {
+          const mastered = state.masteredSet.has(item.id);
+          const tr = document.createElement("tr");
+          tr.className = "border-b border-slate-200 align-top";
+
+          const cells = [
+            { text: String(idx + 1), cls: "py-2 pr-2 text-slate-500" },
+            { text: item.kanji, cls: "py-2 px-2 font-jp font-bold text-base text-slate-900" },
+            { text: item.kana, cls: "py-2 px-2 font-jp text-slate-700" },
+            { text: item.romaji, cls: "py-2 px-2 text-slate-600" },
+            { text: item.pos, cls: "py-2 px-2 text-xs text-slate-500" },
+            { text: item.meaning, cls: "py-2 px-2 font-medium text-slate-900" },
+            {
+              text: mastered ? "✓ Hafal" : "Belum",
+              cls: `py-2 pl-2 text-center text-xs font-semibold ${mastered ? "text-emerald-700" : "text-slate-500"}`,
+            },
+          ];
+
+          for (const c of cells) {
+            const td = document.createElement("td");
+            td.className = c.cls;
+            td.textContent = c.text;
+            tr.appendChild(td);
+          }
+          fragment.appendChild(tr);
+        });
+
+        tbody.replaceChildren(fragment);
+        sheet.classList.remove("hidden");
+
+        setTimeout(() => {
+          try {
+            window.print();
+          } catch (printErr) {
+            console.warn("window.print dibatasi:", printErr);
+            showToast("Dialog cetak dibatasi di mode preview ini.");
+          } finally {
+            sheet.classList.add("hidden");
+          }
+        }, 80);
+
+        showToast("Menyiapkan dialog PDF (pilih 'Save as PDF')...");
+      } catch (err) {
+        const fallback = document.getElementById("pdf-print-sheet");
+        if (fallback) fallback.classList.add("hidden");
+        console.error("Error ekspor PDF:", err);
+        showToast("Gagal menyiapkan PDF.");
+      }
+    }
+
+    function renderOverallProgress() {
+      const total = KOTOBA_BANK.length;
+      const mastered = state.masteredSet.size;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      document.getElementById("overall-progress-label").textContent =
+        `${mastered} / ${total} Kotoba Hafal (${pct}%)`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+
+      const weeks = getWeeksMetadata();
+      const activeWeekMeta = weeks.find((w) => w.week === state.selectedWeek) || weeks[0];
+      document.getElementById("week-badge").textContent =
+        `Minggu ke-${activeWeekMeta.week} (${activeWeekMeta.totalWords} Kata)`;
+
+      let completedDays = 0;
+      for (const w of weeks) {
+        for (let d = 1; d <= w.dayCount; d++) {
+          if (isDayCompleted(w.week, d)) completedDays++;
+        }
+      }
+      const totalDays = weeks.reduce((acc, w) => acc + w.dayCount, 0);
+      document.getElementById("completed-days-badge").textContent =
+        `${completedDays} / ${totalDays} Hari Tuntas`;
+    }
+
+    function renderWeekSelector() {
+      const weeks = getWeeksMetadata();
+      const container = document.getElementById("week-selector");
+      const fragment = document.createDocumentFragment();
+
+      weeks.forEach((w) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = w.week === state.selectedWeek;
+        btn.className = active
+          ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white shadow-xs transition"
+          : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+        btn.textContent = `Minggu ke-${w.week} (${w.totalWords} kata)`;
+        btn.addEventListener("click", () => {
+          state.selectedWeek = w.week;
+          state.selectedDayInWeek = 1;
+          saveState();
+          renderTracker();
+          renderOverallProgress();
+        });
+        fragment.appendChild(btn);
+      });
+
+      container.replaceChildren(fragment);
+
+      const currentMeta = weeks.find((w) => w.week === state.selectedWeek) || weeks[0];
+      document.getElementById("week-summary-text").textContent =
+        `Minggu ke-${currentMeta.week}: ${currentMeta.totalWords} kotoba (${currentMeta.dayCount} paket harian)`;
+    }
+
+    function renderTracker() {
+      renderWeekSelector();
+
+      const weeks = getWeeksMetadata();
+      const weekMeta = weeks.find((w) => w.week === state.selectedWeek) || weeks[0];
+      if (state.selectedDayInWeek > weekMeta.dayCount) {
+        state.selectedDayInWeek = 1;
+      }
+
+      const dayWords = getDayWords(state.selectedWeek, state.selectedDayInWeek);
+      const dayMastered = dayWords.filter((w) => state.masteredSet.has(w.id)).length;
+      const dayPct = dayWords.length > 0 ? Math.round((dayMastered / dayWords.length) * 100) : 0;
+
+      document.getElementById("current-day-title").textContent =
+        `Minggu ke-${state.selectedWeek} • Hari ke-${state.selectedDayInWeek}`;
+      document.getElementById("current-day-subtitle").textContent =
+        `Paket ${dayWords.length} kotoba • Centang kata yang sudah kamu ingat`;
+      document.getElementById("day-score-badge").textContent =
+        `${dayMastered} / ${dayWords.length} Hafal`;
+      document.getElementById("day-progress-bar").style.width = `${dayPct}%`;
+
+      const pillsContainer = document.getElementById("day-pills");
+      const pillsFrag = document.createDocumentFragment();
+      for (let d = 1; d <= weekMeta.dayCount; d++) {
+        const wordsInD = getDayWords(state.selectedWeek, d);
+        const doneInD = wordsInD.filter((w) => state.masteredSet.has(w.id)).length;
+        const isDone = wordsInD.length > 0 && doneInD === wordsInD.length;
+        const isSelected = d === state.selectedDayInWeek;
+
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = isSelected
+          ? "shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-xs transition"
+          : isDone
+          ? "shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition"
+          : "shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition";
+        pill.textContent = `Hari ${d} (${doneInD}/${wordsInD.length})`;
+        pill.addEventListener("click", () => {
+          state.selectedDayInWeek = d;
+          saveState();
+          renderTracker();
+        });
+        pillsFrag.appendChild(pill);
+      }
+      pillsContainer.replaceChildren(pillsFrag);
+
+      const listContainer = document.getElementById("daily-kotoba-list");
+      const cardsFrag = document.createDocumentFragment();
+
+      dayWords.forEach((word, idx) => {
+        const mastered = state.masteredSet.has(word.id);
+        const card = document.createElement("div");
+        card.className = mastered
+          ? "bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/80 rounded-2xl p-4 flex items-start justify-between gap-3 transition"
+          : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-300 dark:hover:border-rose-700 rounded-2xl p-4 flex items-start justify-between gap-3 transition";
+
+        const left = document.createElement("div");
+        left.className = "space-y-1 min-w-0";
+
+        const topMeta = document.createElement("div");
+        topMeta.className = "flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 font-medium";
+        topMeta.textContent = `#${idx + 1} • ${word.pos}`;
+
+        const jpRow = document.createElement("div");
+        jpRow.className = "flex flex-wrap items-baseline gap-2";
+
+        const kanjiEl = document.createElement("span");
+        kanjiEl.className = "font-jp text-xl sm:text-2xl font-bold text-slate-900 dark:text-white";
+        kanjiEl.textContent = word.kanji;
+
+        const kanaEl = document.createElement("span");
+        kanaEl.className = "font-jp text-sm font-semibold text-rose-600 dark:text-rose-400";
+        kanaEl.textContent = word.kana;
+
+        const romajiEl = document.createElement("span");
+        romajiEl.className = "text-xs text-slate-500 dark:text-slate-400";
+        romajiEl.textContent = `(${word.romaji})`;
+
+        jpRow.append(kanjiEl, kanaEl, romajiEl);
+
+        const meaningEl = document.createElement("div");
+        meaningEl.className = "text-sm font-medium text-slate-700 dark:text-slate-200 pt-0.5";
+        meaningEl.textContent = word.meaning;
+
+        left.append(topMeta, jpRow, meaningEl);
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = mastered
+          ? "shrink-0 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition"
+          : "shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition";
+        checkBtn.textContent = mastered ? "✓ Hafal" : "Tandai";
+        checkBtn.addEventListener("click", () => {
+          if (state.masteredSet.has(word.id)) {
+            state.masteredSet.delete(word.id);
+          } else {
+            state.masteredSet.add(word.id);
+          }
+          saveState();
+          renderTracker();
+          renderOverallProgress();
+        });
+
+        card.append(left, checkBtn);
+        cardsFrag.appendChild(card);
+      });
+
+      listContainer.replaceChildren(cardsFrag);
+    }
+
+    function syncFlashcardSelectors() {
+      const weeks = getWeeksMetadata();
+      const fcWeekSel = document.getElementById("fc-week-select");
+      const fcDaySel = document.getElementById("fc-day-select");
+
+      fcWeekSel.innerHTML = "";
+      weeks.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = String(w.week);
+        opt.textContent = `Minggu ke-${w.week}`;
+        if (w.week === state.fcWeek) opt.selected = true;
+        fcWeekSel.appendChild(opt);
+      });
+
+      const currentWeekMeta = weeks.find((w) => w.week === state.fcWeek) || weeks[0];
+      if (state.fcDayInWeek > currentWeekMeta.dayCount) state.fcDayInWeek = 1;
+
+      fcDaySel.innerHTML = "";
+      for (let d = 1; d <= currentWeekMeta.dayCount; d++) {
+        const opt = document.createElement("option");
+        opt.value = String(d);
+        opt.textContent = `Hari ke-${d}`;
+        if (d === state.fcDayInWeek) opt.selected = true;
+        fcDaySel.appendChild(opt);
+      }
+    }
+
+    function rebuildFlashcardOrder(shuffle = false) {
+      const baseWords = getDayWords(state.fcWeek, state.fcDayInWeek);
+      const ids = baseWords.map((w) => w.id);
+      if (shuffle) {
+        for (let i = ids.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [ids[i], ids[j]] = [ids[j], ids[i]];
+        }
+      }
+      state.fcOrder = ids;
+      state.fcIndex = 0;
+      state.fcFlipped = false;
+    }
+
+    function renderFlashcard() {
+      if (!state.fcOrder.length) {
+        rebuildFlashcardOrder(false);
+      }
+      const id = state.fcOrder[state.fcIndex];
+      const word = KOTOBA_BANK.find((w) => w.id === id) || KOTOBA_BANK[0];
+
+      document.getElementById("fc-counter").textContent =
+        `${state.fcIndex + 1} / ${state.fcOrder.length}`;
+
+      document.getElementById("fc-pos-front").textContent = word.pos;
+      document.getElementById("fc-kanji").textContent = word.kanji;
+
+      document.getElementById("fc-kana").textContent = word.kana;
+      document.getElementById("fc-romaji").textContent = word.romaji;
+      document.getElementById("fc-meaning").textContent = word.meaning;
+
+      const frontEl = document.getElementById("fc-front");
+      const backEl = document.getElementById("fc-back");
+      if (state.fcFlipped) {
+        frontEl.classList.add("hidden");
+        backEl.classList.remove("hidden");
+      } else {
+        frontEl.classList.remove("hidden");
+        backEl.classList.add("hidden");
+      }
+
+      const mastered = state.masteredSet.has(word.id);
+      const masterBtn = document.getElementById("fc-toggle-master-btn");
+      masterBtn.textContent = mastered ? "✓ Sudah Hafal (Batalkan)" : "✓ Tandai Hafal";
+      masterBtn.className = mastered
+        ? "flex-1 px-4 py-2.5 rounded-2xl text-sm font-bold bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 transition"
+        : "flex-1 px-4 py-2.5 rounded-2xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition shadow-xs";
+    }
+
+    function populateAllWeekFilter() {
+      const select = document.getElementById("filter-week-select");
+      const weeks = getWeeksMetadata();
+      select.innerHTML = `<option value="all">Semua Minggu</option>`;
+      for (const w of weeks) {
+        const opt = document.createElement("option");
+        opt.value = String(w.week);
+        opt.textContent = `Minggu ke-${w.week}`;
+        select.appendChild(opt);
+      }
+      select.value = state.weekFilter;
+    }
+
+    function getFilteredKotoba() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return KOTOBA_BANK.filter((w) => {
+        if (state.weekFilter !== "all" && w.week !== Number(state.weekFilter)) return false;
+        const isMastered = state.masteredSet.has(w.id);
+        if (state.statusFilter === "mastered" && !isMastered) return false;
+        if (state.statusFilter === "unmastered" && isMastered) return false;
+        if (!q) return true;
+        return w._search.includes(q);
+      });
+    }
+
+    function renderAllKotoba() {
+      const filtered = getFilteredKotoba();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ALL_VIEW_PAGE_SIZE));
+      if (state.allPage > totalPages) state.allPage = totalPages;
+      if (state.allPage < 1) state.allPage = 1;
+
+      const start = (state.allPage - 1) * ALL_VIEW_PAGE_SIZE;
+      const slice = filtered.slice(start, start + ALL_VIEW_PAGE_SIZE);
+
+      document.getElementById("all-kotoba-count").textContent =
+        `Menampilkan ${slice.length} dari ${filtered.length} kotoba yang cocok`;
+
+      const container = document.getElementById("all-kotoba-list");
+      const fragment = document.createDocumentFragment();
+
+      slice.forEach((word) => {
+        const mastered = state.masteredSet.has(word.id);
+        const row = document.createElement("div");
+        row.className = mastered
+          ? "bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-4 flex items-center justify-between gap-3"
+          : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-3";
+
+        const info = document.createElement("div");
+        info.className = "space-y-0.5 min-w-0";
+
+        const meta = document.createElement("div");
+        meta.className = "text-[11px] font-semibold text-slate-400 dark:text-slate-500";
+        meta.textContent = `M${word.week} • Hari ${word.dayInWeek} • ${word.pos}`;
+
+        const mainLine = document.createElement("div");
+        mainLine.className = "flex flex-wrap items-baseline gap-2";
+
+        const kanji = document.createElement("span");
+        kanji.className = "font-jp text-lg font-bold";
+        kanji.textContent = word.kanji;
+
+        const kana = document.createElement("span");
+        kana.className = "font-jp text-xs font-semibold text-rose-600 dark:text-rose-400";
+        kana.textContent = word.kana;
+
+        const romaji = document.createElement("span");
+        romaji.className = "text-xs text-slate-400";
+        romaji.textContent = word.romaji;
+
+        mainLine.append(kanji, kana, romaji);
+
+        const meaning = document.createElement("div");
+        meaning.className = "text-sm text-slate-700 dark:text-slate-200 font-medium";
+        meaning.textContent = word.meaning;
+
+        info.append(meta, mainLine, meaning);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = mastered
+          ? "shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 text-white"
+          : "shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300";
+        btn.textContent = mastered ? "✓ Hafal" : "Tandai";
+        btn.addEventListener("click", () => {
+          if (state.masteredSet.has(word.id)) {
+            state.masteredSet.delete(word.id);
+          } else {
+            state.masteredSet.add(word.id);
+          }
+          saveState();
+          renderAllKotoba();
+          renderOverallProgress();
+        });
+
+        row.append(info, btn);
+        fragment.appendChild(row);
+      });
+
+      container.replaceChildren(fragment);
+
+      document.getElementById("page-indicator").textContent =
+        `Halaman ${state.allPage} / ${totalPages}`;
+      document.getElementById("prev-page-btn").disabled = state.allPage <= 1;
+      document.getElementById("next-page-btn").disabled = state.allPage >= totalPages;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = ["tracker", "flashcard", "all"];
+      for (const t of tabs) {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        const active = t === tabName;
+        btn.className = active
+          ? "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs transition"
+          : "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+        view.classList.toggle("hidden", !active);
+      }
+
+      if (tabName === "tracker") renderTracker();
+      if (tabName === "flashcard") {
+        syncFlashcardSelectors();
+        rebuildFlashcardOrder(false);
+        renderFlashcard();
+      }
+      if (tabName === "all") {
+        populateAllWeekFilter();
+        renderAllKotoba();
+      }
+    }
+
+    function bindEvents() {
+      document.getElementById("tab-tracker").addEventListener("click", () => switchTab("tracker"));
+      document.getElementById("tab-flashcard").addEventListener("click", () => switchTab("flashcard"));
+      document.getElementById("tab-all").addEventListener("click", () => switchTab("all"));
+
+      document.getElementById("mark-all-day-btn").addEventListener("click", () => {
+        const words = getDayWords(state.selectedWeek, state.selectedDayInWeek);
+        words.forEach((w) => state.masteredSet.add(w.id));
+        saveState();
+        renderTracker();
+        renderOverallProgress();
+        showToast("Semua kotoba pada paket hari ini ditandai hafal.");
+      });
+
+      document.getElementById("reset-day-btn").addEventListener("click", () => {
+        const words = getDayWords(state.selectedWeek, state.selectedDayInWeek);
+        words.forEach((w) => state.masteredSet.delete(w.id));
+        saveState();
+        renderTracker();
+        renderOverallProgress();
+        showToast("Progres paket hari ini direset.");
+      });
+
+      document.getElementById("jump-today-btn").addEventListener("click", () => {
+        const target = findFirstIncompleteDay();
+        state.selectedWeek = target.week;
+        state.selectedDayInWeek = target.dayInWeek;
+        saveState();
+        renderTracker();
+        renderOverallProgress();
+        showToast(`Beralih ke Minggu ke-${target.week}, Hari ke-${target.dayInWeek}`);
+      });
+
+      document.getElementById("export-day-pdf-btn").addEventListener("click", () => {
+        const words = getDayWords(state.selectedWeek, state.selectedDayInWeek);
+        exportKotobaToPdf(
+          words,
+          `Kotoba N4 — Minggu ke-${state.selectedWeek}, Hari ke-${state.selectedDayInWeek}`,
+          "Daftar hafalan harian (tanpa contoh kalimat)"
+        );
+      });
+
+      const fcBox = document.getElementById("flashcard-box");
+      const toggleFlip = () => {
+        state.fcFlipped = !state.fcFlipped;
+        renderFlashcard();
+      };
+      fcBox.addEventListener("click", toggleFlip);
+      fcBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+
+      document.getElementById("fc-week-select").addEventListener("change", (e) => {
+        state.fcWeek = Number(e.target.value);
+        state.fcDayInWeek = 1;
+        syncFlashcardSelectors();
+        rebuildFlashcardOrder(false);
+        renderFlashcard();
+      });
+
+      document.getElementById("fc-day-select").addEventListener("change", (e) => {
+        state.fcDayInWeek = Number(e.target.value);
+        rebuildFlashcardOrder(false);
+        renderFlashcard();
+      });
+
+      document.getElementById("fc-shuffle-btn").addEventListener("click", () => {
+        rebuildFlashcardOrder(true);
+        renderFlashcard();
+        showToast("Urutan flashcard diacak.");
+      });
+
+      document.getElementById("fc-prev-btn").addEventListener("click", () => {
+        if (!state.fcOrder.length) return;
+        state.fcIndex = (state.fcIndex - 1 + state.fcOrder.length) % state.fcOrder.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fc-next-btn").addEventListener("click", () => {
+        if (!state.fcOrder.length) return;
+        state.fcIndex = (state.fcIndex + 1) % state.fcOrder.length;
+        state.fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("fc-toggle-master-btn").addEventListener("click", () => {
+        const id = state.fcOrder[state.fcIndex];
+        if (!id) return;
+        if (state.masteredSet.has(id)) {
+          state.masteredSet.delete(id);
+        } else {
+          state.masteredSet.add(id);
+        }
+        saveState();
+        renderFlashcard();
+        renderOverallProgress();
+      });
+
+      document.getElementById("search-kotoba-input").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        state.allPage = 1;
+        renderAllKotoba();
+      });
+
+      document.getElementById("filter-week-select").addEventListener("change", (e) => {
+        state.weekFilter = e.target.value;
+        state.allPage = 1;
+        renderAllKotoba();
+      });
+
+      document.getElementById("filter-status-select").addEventListener("change", (e) => {
+        state.statusFilter = e.target.value;
+        state.allPage = 1;
+        renderAllKotoba();
+      });
+
+      document.getElementById("prev-page-btn").addEventListener("click", () => {
+        if (state.allPage > 1) {
+          state.allPage--;
+          renderAllKotoba();
+        }
+      });
+
+      document.getElementById("next-page-btn").addEventListener("click", () => {
+        state.allPage++;
+        renderAllKotoba();
+      });
+
+      document.getElementById("export-filtered-pdf-btn").addEventListener("click", () => {
+        const filtered = getFilteredKotoba();
+        const weekLabel = state.weekFilter === "all" ? "Semua Minggu" : `Minggu ke-${state.weekFilter}`;
+        const statusLabel =
+          state.statusFilter === "mastered"
+            ? "Sudah Hafal"
+            : state.statusFilter === "unmastered"
+            ? "Belum Hafal"
+            : "Semua Status";
+        exportKotobaToPdf(
+          filtered,
+          `Kamus Kotoba N4 (${weekLabel})`,
+          `Filter status: ${statusLabel}${state.searchQuery.trim() ? ` • Kata kunci: "${state.searchQuery.trim()}"` : ""}`
+        );
+      });
+    }
+
+    loadState();
+    bindEvents();
+    renderOverallProgress();
+    renderTracker();
+  </script>
+</body>
+</html>
+```
